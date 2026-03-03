@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Join The Web Dev Universe</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="form-container">
+    <h1>🚀 Join The Web Dev Universe</h1>
+    <p class="subtitle">Complete the form to start your journey</p>
+
+    <form id="registrationForm">
+
+        <!-- IMAGE -->
+        <label>Profile Image</label>
+        <input type="file" id="image" accept="image/*" required>
+
+        <!-- NAME -->
+        <label>Full Name</label>
+        <input type="text" id="name" placeholder="Enter your full name" required>
+
+        <!-- USERNAME -->
+        <label>Username</label>
+        <input type="text" id="username" placeholder="Choose a username" required>
+
+        <!-- PASSWORD -->
+        <label>Password</label>
+        <input type="password" id="password" placeholder="Enter a strong password" required>
+
+        <!-- EMAIL -->
+        <label>Email</label>
+        <input type="email" id="email" placeholder="example@email.com" required>
+
+        <!-- PHONE -->
+        <label>Phone Number</label>
+        <input type="tel" id="phone" placeholder="0555 55 55 55" required>
+
+        <!-- RADIO BUTTONS -->
+        <label>Gender</label>
+        <div class="options">
+            <label><input type="radio" name="gender" value="Male" required> Male</label>
+            <label><input type="radio" name="gender" value="Female"> Female</label>
+        </div>
+
+        <!-- CHECKBOXES -->
+        <label>Skills</label>
+        <div class="options">
+            <label><input type="checkbox" name="skills" value="HTML"> HTML</label>
+            <label><input type="checkbox" name="skills" value="CSS"> CSS</label>
+            <label><input type="checkbox" name="skills" value="JavaScript"> JavaScript</label>
+        </div>
+
+        <!-- SELECT -->
+        <label>Department</label>
+        <select id="department">
+            <option value="Computer Science">Computer Science</option>
+            <option value="Artificial Intelligence">Artificial Intelligence</option>
+            <option value="Cyber Security">Cyber Security</option>
+        </select>
+
+        <!-- EXTRA INPUT (Creativity Requirement) -->
+        <label>Short Bio</label>
+        <textarea id="bio" placeholder="Tell us about yourself..." rows="3"></textarea>
+
+        <button type="submit">Submit 🚀</button>
+    </form>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
