@@ -2,69 +2,98 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Join The Web Dev Universe</title>
+    <title>Web Dev Departement Registration</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <div class="form-container">
-    <h1>🚀 Join The Web Dev Universe</h1>
-    <p class="subtitle">Complete the form to start your journey</p>
+    <h1>Web Development Departement</h1>
+    <p class="subtitle">Official Registration Form</p>
 
     <form id="registrationForm">
 
         <!-- IMAGE -->
-        <label>Profile Image</label>
-        <input type="file" id="image" accept="image/*" required>
+        <label>Profile Picture</label>
+        <div class="custom-file">
+            <input type="file" id="image" accept="image/*" hidden >
+            <button type="button" id="uploadBtn">Choose Image</button>
+            <span id="fileName">No file chosen</span>
+        </div>
 
-        <!-- NAME -->
+        <!-- BASIC INFO -->
         <label>Full Name</label>
-        <input type="text" id="name" placeholder="Enter your full name" required>
+        <input type="text" id="name" placeholder="e.g. Maylis Saidi" required>
 
-        <!-- USERNAME -->
-        <label>Username</label>
-        <input type="text" id="username" placeholder="Choose a username" required>
+        <label>Discord ID</label>
+        <input type="text" id="username" required>
 
-        <!-- PASSWORD -->
         <label>Password</label>
-        <input type="password" id="password" placeholder="Enter a strong password" required>
+        <input type="password" id="password"   placeholder="Enter at least 8 characters" required>
 
-        <!-- EMAIL -->
+        <label>Confirm Password</label>
+        <input type="password" id="confirmPassword" required>
+        <small id="passwordMessage"></small>
+
         <label>Email</label>
-        <input type="email" id="email" placeholder="example@email.com" required>
+        <input type="email" id="email" placeholder="example@gmail.com" required>
 
-        <!-- PHONE -->
-        <label>Phone Number</label>
-        <input type="tel" id="phone" placeholder="0555 55 55 55" required>
+        <label>Phone</label>
+        <input type="tel" id="phone" placeholder="+213 5 55 55 55 55" required>
 
-        <!-- RADIO BUTTONS -->
-        <label>Gender</label>
-        <div class="options">
-            <label><input type="radio" name="gender" value="Male" required> Male</label>
-            <label><input type="radio" name="gender" value="Female"> Female</label>
-        </div>
-
-        <!-- CHECKBOXES -->
-        <label>Skills</label>
-        <div class="options">
-            <label><input type="checkbox" name="skills" value="HTML"> HTML</label>
-            <label><input type="checkbox" name="skills" value="CSS"> CSS</label>
-            <label><input type="checkbox" name="skills" value="JavaScript"> JavaScript</label>
-        </div>
-
-        <!-- SELECT -->
-        <label>Department</label>
-        <select id="department">
-            <option value="Computer Science">Computer Science</option>
-            <option value="Artificial Intelligence">Artificial Intelligence</option>
-            <option value="Cyber Security">Cyber Security</option>
+        <!-- YEAR -->
+        <label>Academic Year</label>
+        <select id="year">
+            <option value="L1">L1/ING1</option>
+            <option value="L2">L2/ING2</option>
+            <option value="L3">L3/ING3</option>
+            <option value="M1">M1/ING4</option>
+            <option value="M2">M2/ING5</option>
         </select>
 
-        <!-- EXTRA INPUT (Creativity Requirement) -->
-        <label>Short Bio</label>
-        <textarea id="bio" placeholder="Tell us about yourself..." rows="3"></textarea>
+        <!-- DEPARTMENT -->
+        <label>Department (Only L3/ING3 and above)</label>
+        <select id="department">
+            <option value="">Select Department</option>
+            <option value="Artificial Intelligence">Artificial Intelligence</option>
+            <option value="Cybersecurity">Cybersecurity</option>
+            <option value="Software Engineering">Software Engineering</option>
+        </select>
 
-        <button type="submit">Submit 🚀</button>
+        <!-- SKILLS -->
+        <label>Skills</label>
+
+        <div class="skills-section">
+
+            <div class="skill-group">
+                <strong>Front-end</strong>
+                <div class="skill-options">
+                    <label><input type="checkbox" name="skills" value="HTML"> HTML</label>
+                    <label><input type="checkbox" name="skills" value="CSS"> CSS</label>
+                    <label><input type="checkbox" name="skills" value="JavaScript"> JavaScript</label>
+                    <label><input type="checkbox" name="skills" value="React"> React</label>
+                    <label><input type="checkbox" name="skills" value="Vue"> Vue</label>
+                </div>
+            </div>
+
+            <div class="skill-group">
+                <strong>Back-end</strong>
+                <div class="skill-options">
+                    <label><input type="checkbox" name="skills" value="Node.js"> Node.js</label>
+                    <label><input type="checkbox" name="skills" value="Express"> Express</label>
+                    <label><input type="checkbox" name="skills" value="PHP"> PHP</label>
+                    <label><input type="checkbox" name="skills" value="Python"> Python</label>
+                    <label><input type="checkbox" name="skills" value="MongoDB"> MongoDB</label>
+                </div>
+            </div>
+
+        </div>
+
+        <label>Anything you would like to add?</label>
+        <textarea id="suplemntary info" rows="3"></textarea>
+
+        <button type="submit" class="submit-btn">Submit</button>
+
     </form>
 </div>
 

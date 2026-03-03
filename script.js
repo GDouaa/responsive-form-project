@@ -1,42 +1,87 @@
-document.getElementById("registrationForm").addEventListener("submit", function(e) {
-    e.preventDefault();
+document.addEventListener("DOMContentLoaded", function () {
 
-    const name = document.getElementById("name").value;
-    const username = document.getElementById("username").value;
-    const password = document.getElementById("password").value;
-    const email = document.getElementById("email").value;
-    const phone = document.getElementById("phone").value;
-    const department = document.getElementById("department").value;
-    const bio = document.getElementById("bio").value;
+    const form = document.getElementById("registrationForm");
+    const uploadBtn = document.getElementById("uploadBtn");
+    const imageInput = document.getElementById("image");
+    const fileName = document.getElementById("fileName");
 
-    const gender = document.querySelector('input[name="gender"]:checked')?.value;
+    const password = document.getElementById("password");
+    const confirmPassword = document.getElementById("confirmPassword");
+    const message = document.getElementById("passwordMessage");
 
-    const skills = [];
-    document.querySelectorAll('input[name="skills"]:checked')
-        .forEach(skill => skills.push(skill.value));
+    const yearSelect = document.getElementById("year");
+    const departmentSelect = document.getElementById("department");
 
-    const imageFile = document.getElementById("image").files[0];
-    const reader = new FileReader();
+    // File upload button
+    uploadBtn.addEventListener("click", () => {
+        imageInput.click();
+    });
 
-    reader.onload = function() {
-        const imageData = reader.result;
+    imageInput.addEventListener("change", () => {
+        fileName.textContent = imageInput.files[0]?.name || "No file chosen";
+    });
 
-        const userData = {
-            name,
-            username,
-            password,
-            email,
-            phone,
-            gender,
-            skills,
-            department,
-            bio,
-            imageData
+    // Password match check
+    confirmPassword.addEventListener("input", () => {
+        if (password.value === confirmPassword.value) {
+            message.textContent = "Passwords match ✓";
+            message.style.color = "green";
+        } else {
+            message.textContent = "Passwords do not match ✗";
+            message.style.color = "red";
+        }
+    });
+
+    // Disable department for L1 & L2
+    yearSelect.addEventListener("change", () => {
+        if (yearSelect.value === "L1" || yearSelect.value === "L2") {
+            departmentSelect.disabled = true;
+            departmentSelect.value = "";
+        } else {
+            departmentSelect.disabled = false;
+        }
+    });
+
+    // Submit
+    form.addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        if (password.value !== confirmPassword.value) {
+            alert("Passwords do not match");
+            return;
+        }
+
+        if (!imageInput.files[0]) {
+            alert("Please select an image");
+            return;
+        }
+
+        const skills = [];
+        document.querySelectorAll('input[name="skills"]:checked')
+            .forEach(s => skills.push(s.value));
+
+        const reader = new FileReader();
+
+        reader.onload = function () {
+
+            const userData = {
+                name: document.getElementById("name").value,
+                username: document.getElementById("username").value,
+                password: password.value,
+                email: document.getElementById("email").value,
+                phone: document.getElementById("phone").value,
+                year: yearSelect.value,
+                department: departmentSelect.value || "Not Applicable",
+                skills: skills,
+                image: reader.result
+            };
+
+            localStorage.setItem("userData", JSON.stringify(userData));
+
+            window.location.href = "result.html";
         };
 
-        localStorage.setItem("userData", JSON.stringify(userData));
-        window.location.href = "result.html";
-    };
+        reader.readAsDataURL(imageInput.files[0]);
+    });
 
-    reader.readAsDataURL(imageFile);
 });

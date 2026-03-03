@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Registration Summary</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="form-container result-card">
+    <h1>Registration Summary</h1>
+    <div id="result"></div>
+</div>
+
+<script>
+const data = JSON.parse(localStorage.getItem("userData"));
+
+if(data){
+    document.getElementById("result").innerHTML = `
+        <img src="${data.image}">
+        <p><strong>Name:</strong> ${data.name}</p>
+        <p><strong>Discord ID:</strong> ${data.username}</p>
+        <p><strong>Email:</strong> ${data.email}</p>
+        <p><strong>Phone:</strong> ${data.phone}</p>
+        <p><strong>Year:</strong> ${data.year}</p>
+        <p><strong>Department:</strong> ${data.department}</p>
+        <p><strong>Skills:</strong> ${data.skills.join(", ")}</p>
+    `;
+}
+</script>
+
+</body>
+</html>
